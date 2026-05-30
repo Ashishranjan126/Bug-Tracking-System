@@ -1,0 +1,194 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Bug {
+private:
+    int bugId;
+    string title;
+    string description;
+    string priority;
+    string severity;
+    string createdDate;
+    string status;
+    
+public:
+    Bug(int id, string t, string d, string p, string s, string date) {
+    bugId = id;
+    title = t;
+    description = d;
+    priority = p;
+    severity = s;
+    createdDate = date;
+    status = "Open";
+}
+
+    int getId() {
+        return bugId;
+    }
+
+   void display() {
+    cout << "\nBug ID: " << bugId;
+    cout << "\nTitle: " << title;
+    cout << "\nDescription: " << description;
+    cout << "\nPriority: " << priority;
+    cout << "\nSeverity: " << severity;
+    cout << "\nCreated Date: " << createdDate;
+    cout << "\nStatus: " << status << endl;
+}
+
+    void updateStatus(string newStatus) {
+        status = newStatus;
+    }
+};
+
+vector<Bug> bugs;
+
+void addBug() {
+   int id;
+   string title, description, priority, date, severity;
+
+    cout << "Enter Bug ID: ";
+    cin >> id;
+    cin.ignore();
+
+    cout << "Enter Bug Title: ";
+    getline(cin, title);
+
+    cout << "Enter Description: ";
+    getline(cin, description);
+
+    cout << "Enter Priority (Low/Medium/High): ";
+    getline(cin, priority);
+    
+    cout << "Enter Created Date (DD-MM-YYYY): ";
+    getline(cin, date);
+
+    cout << "Enter Severity (Low/Medium/High/Critical): ";
+    getline(cin, severity);
+    
+    bugs.push_back(Bug(id, title, description, priority, severity, date));
+
+    cout << "\nBug Added Successfully!\n";
+    }
+
+void viewBugs() {
+    if (bugs.empty()) {
+        cout << "\nNo Bugs Found!\n";
+        return;
+    }
+
+    for (auto &bug : bugs) {
+        bug.display();
+        cout << "------------------\n";
+    }
+}
+
+void searchBug() {
+    int id;
+    cout << "Enter Bug ID: ";
+    cin >> id;
+
+    for (auto &bug : bugs) {
+        if (bug.getId() == id) {
+            bug.display();
+            return;
+        }
+    }
+
+    cout << "\nBug Not Found!\n";
+}
+
+void updateBugStatus() {
+    int id;
+    string status;
+
+    cout << "Enter Bug ID: ";
+    cin >> id;
+    cin.ignore();
+
+    for (auto &bug : bugs) {
+        if (bug.getId() == id) {
+
+            cout << "Enter New Status:\n";
+            cout << "Open / In Progress / Fixed / Closed\n";
+            getline(cin, status);
+
+            bug.updateStatus(status);
+
+            cout << "\nStatus Updated Successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nBug Not Found!\n";
+}
+
+void deleteBug() {
+    int id;
+
+    cout << "Enter Bug ID: ";
+    cin >> id;
+
+    for (int i = 0; i < bugs.size(); i++) {
+        if (bugs[i].getId() == id) {
+            bugs.erase(bugs.begin() + i);
+
+            cout << "\nBug Deleted Successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nBug Not Found!\n";
+}
+
+int main() {
+
+    int choice;
+
+    do {
+        cout << "\n===== BUG TRACKING SYSTEM =====\n";
+        cout << "1. Add Bug\n";
+        cout << "2. View Bugs\n";
+        cout << "3. Search Bug\n";
+        cout << "4. Update Bug Status\n";
+        cout << "5. Delete Bug\n";
+        cout << "6. Exit\n";
+
+        cout << "Enter Choice: ";
+        cin >> choice;
+
+        switch(choice) {
+
+            case 1:
+                addBug();
+                break;
+
+            case 2:
+                viewBugs();
+                break;
+
+            case 3:
+                searchBug();
+                break;
+
+            case 4:
+                updateBugStatus();
+                break;
+
+            case 5:
+                deleteBug();
+                break;
+
+            case 6:
+                cout << "\nExiting...\n";
+                break;
+
+            default:
+                cout << "\nInvalid Choice!\n";
+        }
+
+    } while(choice != 6);
+
+    return 0;
+}
